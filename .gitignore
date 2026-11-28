@@ -50,7 +50,7 @@ fastlane/test_output
 
 # This app's own runtime data — never commit a downloaded copy of the game,
 # your WINE prefix, logs, backups, or imported mods.
-Game/
+/Game/
 *.zip
 *.wine/
 Logs/

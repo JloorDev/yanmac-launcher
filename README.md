@@ -64,15 +64,31 @@ Found something else, or have an idea for the text-rendering issue? Open an issu
    cd yanmac-launcher
    ```
 2. Open the `.xcodeproj` in Xcode.
-3. Select the **YanMac Launcher** scheme with **My Mac** as the destination.
+3. Select the **YanMacLauncher** scheme with **My Mac** as the destination.
 4. Build and run (⌘R).
 
 The app is macOS-only — if your project ever shows iOS/visionOS as supported destinations, remove them (Target → General → Supported Destinations), since this app uses `Process`, `AppKit`, and WINE, none of which exist on those platforms.
 
+## Project structure
+
+```
+source/
+├── App/           app entry point and AppDelegate
+├── Game/          GameManager and its extensions (setup, download, play, mods, backups...)
+├── Models/        small value types (themes, languages, graphics profiles...)
+├── Localization/  L10n helper and the String Catalog (Spanish source, English translation)
+├── Views/         SwiftUI views, one folder per launcher section
+└── Resources/     assets, app icon and the Unity 6 patch (version.dll)
+YanMacLauncherTests/   unit tests
+scripts/release.sh     builds the .dmg (optionally signs and notarizes)
+```
+
+Run the tests with `xcodebuild test -scheme YanMacLauncher -destination 'platform=macOS'`.
+
 ## Roadmap / ideas
 
 - [ ] Track down the in-game text rendering issue (see Known issues above)
-- [ ] App icon
+- [x] App icon
 - [ ] More graphics presets as GPTK improves
 
 Contributions and suggestions welcome.

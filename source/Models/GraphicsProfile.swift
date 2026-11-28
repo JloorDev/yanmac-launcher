@@ -1,33 +1,18 @@
 import Foundation
-import Combine
-import SwiftUI
-#if canImport(AppKit)
-import AppKit
-#endif
-#if canImport(UserNotifications)
-import UserNotifications
-#endif
 
-/// Modo gráfico: nombre visible + argumentos extra para el juego (Unity).
 struct GraphicsMode: Identifiable, Hashable {
     let id = UUID()
     let label: String
     let args: [String]
 }
 
-// Solo Automático y Direct3D 11: el WINE de esta app corre sobre Apple
-// Game Porting Toolkit, que traduce Direct3D a Metal — no tiene soporte
-// real de OpenGL, así que "Forzar OpenGL" solo causa errores como
-// "InitializeEngineGraphics failed" y se quitó de las opciones.
+// Sin OpenGL a propósito: GPTK solo traduce Direct3D a Metal y forzarlo
+// causa "InitializeEngineGraphics failed". - JloorDev
 let graphicsModes: [GraphicsMode] = [
     GraphicsMode(label: "Automático", args: []),
     GraphicsMode(label: "Forzar Direct3D 11", args: ["-force-d3d11"]),
 ]
 
-/// Combinación lista para usar de "modo gráfico" + "validación de Metal",
-/// para no tener que tocar los dos ajustes por separado cada vez. Cada
-/// perfil prioriza algo distinto (velocidad, fidelidad visual, o evitar
-/// que el juego se congele).
 enum GraphicsProfile: String, CaseIterable, Identifiable, Hashable {
     case performance, quality, compatibility
 
@@ -60,7 +45,6 @@ enum GraphicsProfile: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
-    /// Índice dentro de `graphicsModes` (0 = Automático, 1 = Forzar Direct3D 11).
     var graphicsModeIndex: Int {
         switch self {
         case .performance, .quality: return 0
